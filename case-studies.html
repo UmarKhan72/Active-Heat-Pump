@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heat Pump Case Studies & Success Stories | Active Heat Pumps</title>
+    <meta name="description" content="Real customer case studies showing heat pump savings and installations. See before and after results from UK homeowners.">
+    <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+  <link rel="shortcut icon" href="favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+  <link rel="manifest" href="favicon/site.webmanifest">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-color: #1B4D4D;
+            --secondary-color: #B87333;
+            --accent-color: #87A96B;
+            --text-dark: #2C3E50;
+            --bg-light: #F8F9FA;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+        
+        .case-study-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .case-study-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .filter-btn {
+            background: #e5e7eb;
+            color: var(--text-dark);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+        }
+        
+        .filter-btn:hover {
+            background: #d1d5db;
+        }
+        
+        .filter-btn.active:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+        }
+        
+        .savings-badge {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(27, 77, 77, 0.3);
+        }
+        
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+        
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .before-after {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .before-after img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: #f9fafb;
+            border-radius: 8px;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            margin: 2rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="main-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold">
+                        <span class="text-teal-700">Active</span><span class="text-orange-600">HeatPump</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-orange-600 transition-colors">Home</a>
+                    <a href="how-it-works.html" class="text-gray-700 hover:text-orange-600 transition-colors">How It Works</a>
+                    <a href="products.html" class="text-gray-700 hover:text-orange-600 transition-colors">Products</a>
+                    <a href="case-studies.html" class="text-orange-600 font-semibold">Case Studies</a>
+                    <a href="finance.html" class="text-gray-700 hover:text-orange-600 transition-colors">Finance</a>
+                    <a href="quote.html" class="bg-teal-700 text-white px-6 py-2 rounded-full font-semibold">Get Quote</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button class="mobile-menu-btn text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-16 right-0 w-64 h-screen bg-white shadow-lg md:hidden">
+            <div class="p-6 space-y-4">
+                <a href="index.html" class="block text-gray-700 hover:text-orange-600 transition-colors">Home</a>
+                <a href="how-it-works.html" class="block text-gray-700 hover:text-orange-600 transition-colors">How It Works</a>
+                <a href="products.html" class="block text-gray-700 hover:text-orange-600 transition-colors">Products</a>
+                <a href="case-studies.html" class="block text-orange-600 font-semibold">Case Studies</a>
+                <a href="finance.html" class="block text-gray-700 hover:text-orange-600 transition-colors">Finance</a>
+                <a href="quote.html" class="bg-teal-700 text-white px-6 py-2 rounded-full font-semibold block text-center mt-6">Get Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-r from-teal-700 to-orange-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="fade-up">
+                <h1 class="text-5xl font-bold text-white mb-6">Customer Success Stories</h1>
+                <p class="text-xl text-gray-200 max-w-3xl mx-auto">
+                    Real results from UK homeowners who've made the switch to heat pumps. 
+                    See their savings and hear their experiences.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8 fade-up">
+                <h2 class="text-3xl font-bold mb-4">Filter Case Studies</h2>
+                <p class="text-gray-600">Find stories similar to your property type</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-4 fade-up">
+                <button class="filter-btn active" data-filter="all">All Stories</button>
+                <button class="filter-btn" data-filter="detached">Detached Houses</button>
+                <button class="filter-btn" data-filter="semi-detached">Semi-Detached</button>
+                <button class="filter-btn" data-filter="terraced">Terraced</button>
+                <button class="filter-btn" data-filter="bungalow">Bungalows</button>
+                <button class="filter-btn" data-filter="rural">Rural Properties</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Grid -->
+    <section class="pb-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-8" id="case-studies-grid">
+                <!-- Case Study 1 -->
+                <div class="case-study-card fade-up" data-category="detached rural">
+                    <div class="before-after">
+                        <img src="resources/Oxfordshire.avif" alt="Detached house with heat pump installation">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">The Johnson Family - Oxfordshire</h3>
+                                <p class="text-gray-600">4-bed detached house • Rural location</p>
+                            </div>
+                            <span class="savings-badge">£1,400/year savings</span>
+                        </div>
+                        
+                        <p class="text-gray-700 mb-4">
+                            "Our oil heating bills were getting out of control. The heat pump has cut our 
+                            energy costs by 65% and the house is warmer than ever. Installation was 
+                            completed in just 3 days with minimal disruption."
+                        </p>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-value">£1,400</div>
+                                <div class="text-sm text-gray-600">Annual Savings</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">65%</div>
+                                <div class="text-sm text-gray-600">Cost Reduction</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">A+++</div>
+                                <div class="text-sm text-gray-600">Efficiency Rating</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">3</div>
+                                <div class="text-sm text-gray-600">Days Install</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-3">
+                            <button class="btn-primary text-white px-6 py-3 rounded-lg font-semibold flex-1" onclick="openModal('modal1')">
+                                View Full Story
+                            </button>
+                            <!-- <button class="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-semibold">
+                                Similar Quote
+                            </button> -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Study 2 -->
+                <div class="case-study-card fade-up" data-category="semi-detached">
+                    <div class="before-after">
+                        <img src="resources/Manchester.jpg" alt="Semi-detached house with heat pump">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">The Chen Family - Manchester</h3>
+                                <p class="text-gray-600">3-bed semi-detached • Suburban</p>
+                            </div>
+                            <span class="savings-badge">£980/year savings</span>
+                        </div>
+                        
+                        <p class="text-gray-700 mb-4">
+                            "Switching from gas to a heat pump was the best decision we've made. 
+                            The £7,500 grant made it affordable, and we're saving nearly £1,000 
+                            every year on our energy bills."
+                        </p>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-value">£980</div>
+                                <div class="text-sm text-gray-600">Annual Savings</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">58%</div>
+                                <div class="text-sm text-gray-600">Cost Reduction</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">A++</div>
+                                <div class="text-sm text-gray-600">Efficiency Rating</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">2</div>
+                                <div class="text-sm text-gray-600">Days Install</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-3">
+                            <button class="btn-primary text-white px-6 py-3 rounded-lg font-semibold flex-1" onclick="openModal('modal2')">
+                                View Full Story
+                            </button>
+                            <!-- <button class="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-semibold">
+                                Similar Quote
+                            </button> -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Study 3 -->
+                <div class="case-study-card fade-up" data-category="terraced">
+                    <div class="before-after">
+                        <img src="resources/Bristol.webp" alt="Terraced house heat pump installation">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">The Thompson Family - Bristol</h3>
+                                <p class="text-gray-600">2-bed terraced • Urban</p>
+                            </div>
+                            <span class="savings-badge">£750/year savings</span>
+                        </div>
+                        
+                        <p class="text-gray-700 mb-4">
+                            "We were skeptical about fitting a heat pump in our terraced house, 
+                            but Active Heat Pumps made it work perfectly. Our energy bills are 
+                            down 45% and the system is whisper quiet."
+                        </p>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-value">£750</div>
+                                <div class="text-sm text-gray-600">Annual Savings</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">45%</div>
+                                <div class="text-sm text-gray-600">Cost Reduction</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">A++</div>
+                                <div class="text-sm text-gray-600">Efficiency Rating</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">2</div>
+                                <div class="text-sm text-gray-600">Days Install</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-3">
+                            <button class="btn-primary text-white px-6 py-3 rounded-lg font-semibold flex-1" onclick="openModal('modal3')">
+                                View Full Story
+                            </button>
+                            <!-- <button class="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-semibold">
+                                Similar Quote
+                            </button> -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Study 4 -->
+                <div class="case-study-card fade-up" data-category="bungalow rural">
+                    <div class="before-after">
+                        <img src="resources/Cornwall.jpg" alt="Bungalow heat pump installation">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">The Williams Family - Cornwall</h3>
+                                <p class="text-gray-600">3-bed bungalow • Coastal</p>
+                            </div>
+                            <span class="savings-badge">£1,200/year savings</span>
+                        </div>
+                        
+                        <p class="text-gray-700 mb-4">
+                            "Living in a coastal area, we needed a system that could handle the 
+                            salty air. The heat pump has been brilliant - reliable, efficient, 
+                            and our bills have dropped dramatically."
+                        </p>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-value">£1,200</div>
+                                <div class="text-sm text-gray-600">Annual Savings</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">62%</div>
+                                <div class="text-sm text-gray-600">Cost Reduction</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">A+++</div>
+                                <div class="text-sm text-gray-600">Efficiency Rating</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">3</div>
+                                <div class="text-sm text-gray-600">Days Install</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-3">
+                            <button class="btn-primary text-white px-6 py-3 rounded-lg font-semibold flex-1" onclick="openModal('modal4')">
+                                View Full Story
+                            </button>
+                            <!-- <button class="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-semibold">
+                                Similar Quote
+                            </button> -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Study 5 -->
+                <div class="case-study-card fade-up" data-category="detached">
+                    <div class="before-after">
+                        <img src="resources/London.avif" alt="Modern detached house heat pump">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">The Patel Family - London</h3>
+                                <p class="text-gray-600">5-bed detached • Suburban</p>
+                            </div>
+                            <span class="savings-badge">£1,650/year savings</span>
+                        </div>
+                        
+                        <p class="text-gray-700 mb-4">
+                            "Our new build home is now even more energy efficient with the heat pump. 
+                            The integration with our smart home system is seamless, and the savings 
+                            are even better than predicted."
+                        </p>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-value">£1,650</div>
+                                <div class="text-sm text-gray-600">Annual Savings</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">70%</div>
+                                <div class="text-sm text-gray-600">Cost Reduction</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">A+++</div>
+                                <div class="text-sm text-gray-600">Efficiency Rating</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">4</div>
+                                <div class="text-sm text-gray-600">Days Install</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-3">
+                            <button class="btn-primary text-white px-6 py-3 rounded-lg font-semibold flex-1" onclick="openModal('modal5')">
+                                View Full Story
+                            </button>
+                            <!-- <button class="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-semibold">
+                                Similar Quote
+                            </button> -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Study 6 -->
+                <div class="case-study-card fade-up" data-category="semi-detached">
+                    <div class="before-after">
+                        <img src="resources//Birmingham.webp" alt="Semi-detached house with heat pump">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">The Smith Family - Birmingham</h3>
+                                <p class="text-gray-600">3-bed semi-detached • Urban</p>
+                            </div>
+                            <span class="savings-badge">£1,100/year savings</span>
+                        </div>
+                        
+                        <p class="text-gray-700 mb-4">
+                            "We replaced our old gas boiler with a heat pump and couldn't be happier. 
+                            The house heats up faster, stays warmer longer, and our carbon footprint 
+                            is significantly reduced."
+                        </p>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-value">£1,100</div>
+                                <div class="text-sm text-gray-600">Annual Savings</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">55%</div>
+                                <div class="text-sm text-gray-600">Cost Reduction</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">A++</div>
+                                <div class="text-sm text-gray-600">Efficiency Rating</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">2</div>
+                                <div class="text-sm text-gray-600">Days Install</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-3">
+                            <button class="btn-primary text-white px-6 py-3 rounded-lg font-semibold flex-1" onclick="openModal('modal6')">
+                                View Full Story
+                            </button>
+                            <!-- <button class="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-semibold">
+                                Similar Quote
+                            </button> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Carousel -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-up">
+                <h2 class="text-4xl font-bold mb-4">What Our Customers Say</h2>
+                <p class="text-xl text-gray-600">
+                    Over 2,000 five-star reviews from satisfied UK homeowners
+                </p>
+            </div>
+            
+            <div class="splide" id="testimonial-carousel">
+                <div class="splide__track">
+                    <ul class="splide__list">
+                        <li class="splide__slide">
+                            <div class="bg-white rounded-2xl p-8 shadow-lg max-w-2xl mx-auto">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-16 h-16 bg-gray-300 rounded-full mr-4 flex items-center justify-center">
+                                        <!-- <svg class="w-8 h-8 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                        </svg> -->
+                                        <img style="border-radius: 50px;" src="resources/Sarah.jpg" alt="" srcset="">
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-lg">Sarah Johnson</div>
+                                        <div class="text-gray-600">Oxfordshire • 4-bed detached</div>
+                                        <div class="flex text-yellow-400 text-sm mt-1">★★★★★</div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-lg italic">
+                                    "Absolutely fantastic service from start to finish. The team was professional, 
+                                    efficient, and our energy bills have dropped by 60% since installation. 
+                                    The £7,500 grant made it very affordable. Highly recommend!"
+                                </p>
+                            </div>
+                        </li>
+                        
+                        <li class="splide__slide">
+                            <div class="bg-white rounded-2xl p-8 shadow-lg max-w-2xl mx-auto">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-16 h-16 bg-gray-300 rounded-full mr-4 flex items-center justify-center">
+                                        <!-- <svg class="w-8 h-8 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                        </svg> -->
+                                        <img style="border-radius: 50px;" src="resources/Chen.jpg" alt="" srcset="">
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-lg">Michael Chen</div>
+                                        <div class="text-gray-600">Manchester • 3-bed semi</div>
+                                        <div class="flex text-yellow-400 text-sm mt-1">★★★★★</div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-lg italic">
+                                    "Switching from gas to a heat pump was the best decision we've made. 
+                                    The installation team was incredibly professional and tidy. We're saving 
+                                    nearly £1,000 every year on our energy bills."
+                                </p>
+                            </div>
+                        </li>
+                        
+                        <li class="splide__slide">
+                            <div class="bg-white rounded-2xl p-8 shadow-lg max-w-2xl mx-auto">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-16 h-16 bg-gray-300 rounded-full mr-4 flex items-center justify-center">
+                                        <!-- <svg class="w-8 h-8 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                        </svg> -->
+
+                                         <img style="border-radius: 50px;" src="resources/Emma.jpg" alt="" srcset="">
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-lg">Emma Thompson</div>
+                                        <div class="text-gray-600">Bristol • 2-bed terraced</div>
+                                        <div class="flex text-yellow-400 text-sm mt-1">★★★★★</div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-lg italic">
+                                    "I was skeptical about fitting a heat pump in our terraced house, but 
+                                    Active Heat Pumps made it work perfectly. Our energy bills are down 45% 
+                                    and the system is whisper quiet. Couldn't be happier!"
+                                </p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-teal-700 to-orange-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="fade-up">
+                <h2 class="text-4xl font-bold text-white mb-6">
+                    Ready to Join Our Success Stories?
+                </h2>
+                <p class="text-xl text-gray-200 mb-8 max-w-3xl mx-auto">
+                    Start your heat pump journey today and become our next success story. 
+                    Book your free survey and see how much you could save.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="quote.html" class="bg-white text-teal-700 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-colors">
+                        Book Free Survey
+                    </a>
+                    <a href="tel:08001234567" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-teal-700 transition-colors">
+                        Call: 0800 123 4567
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for detailed case studies # 1 -->
+ <div id="modal1" class="modal">
+    <div class="modal-content">
+        <div class="p-8">
+            <div class="flex justify-between items-start mb-6">
+                <h2 class="text-3xl font-bold">The Johnson Family - Full Case Study</h2>
+                <button onclick="closeModal('modal1')" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="space-y-6">
+
+                <!-- Challenge -->
+                <div>
+                    <h3 class="text-xl font-bold mb-3">The Challenge</h3>
+                    <p class="text-gray-600">
+                        Living in a 4-bed detached home in rural Oxfordshire, the Johnson Family was facing
+                        increasingly high oil heating bills. Their system struggled to keep the home warm,
+                        was expensive to maintain, and contributed heavily to their carbon footprint. They
+                        needed a more efficient, modern, and environmentally friendly alternative.
+                    </p>
+                </div>
+
+                <!-- Solution -->
+                <div>
+                    <h3 class="text-xl font-bold mb-3">The Solution</h3>
+                    <p class="text-gray-600">
+                        We installed a high-performance A+++ rated heat pump designed specifically to replace
+                        oil-based systems. The new setup provides consistent heat, significantly lower running
+                        costs, and improved overall home comfort. The full installation was completed in just
+                        3 days with minimal disruption to the household.
+                    </p>
+                </div>
+
+                <!-- Results -->
+                <div>
+                    <h3 class="text-xl font-bold mb-3">The Results</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li>• Approx. £1,400 in annual savings</li>
+                        <li>• 65% reduction in heating costs</li>
+                        <li>• A+++ efficiency rating for maximum performance</li>
+                        <li>• Greater warmth and more consistent indoor temperatures</li>
+                        <li>• Full installation completed in only 3 days</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Modal for detailed case studies # 2 -->
+  <div id="modal2" class="modal">
+    <div class="modal-content">
+        <div class="p-8">
+            <div class="flex justify-between items-start mb-6">
+                <h2 class="text-3xl font-bold">The Chen Family - Full Case Study</h2>
+                <button onclick="closeModal('modal2')" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-xl font-bold mb-3">The Challenge</h3>
+                    <p class="text-gray-600">
+                        The Chen Family lived in a 3-bed semi-detached home in suburban Manchester,
+                        relying on a traditional gas boiler. Their annual heating costs were nearly
+                        £2,000 and rising, and they wanted a more efficient, future-proof and
+                        environmentally friendly solution.
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-3">The Solution</h3>
+                    <p class="text-gray-600">
+                        We installed a high-efficiency A++ rated heat pump designed to meet their
+                        home's heating and hot-water needs. Thanks to the £7,500 government grant,
+                        the system became highly affordable. The full installation took just
+                        2 days with minimal disruption to their daily routine.
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-3">The Results</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li>• Annual energy savings of approximately £980</li>
+                        <li>• 58% reduction in heating costs compared to their gas boiler</li>
+                        <li>• A++ efficiency rating for maximum long-term savings</li>
+                        <li>• Comfort improved with more stable and consistent indoor temperatures</li>
+                        <li>• £7,500 grant covered the majority of the installation cost</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+   <!-- Modal for detailed case studies # 3 -->
+ <div id="modal3" class="modal">
+    <div class="modal-content">
+        <div class="p-8">
+            <div class="flex justify-between items-start mb-6">
+                <h2 class="text-3xl font-bold">The Thompson Family - Full Case Study</h2>
+                <button onclick="closeModal('modal3')" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-xl font-bold mb-3">The Challenge</h3>
+                    <p class="text-gray-600">
+                        The Thompson Family lived in a 2-bed terraced home in urban Bristol.  
+                        They were initially unsure whether a heat pump could work efficiently  
+                        in their terraced house layout. Their existing system was noisy and  
+                        expensive to run, leading to rising energy bills year after year.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold mb-3">The Solution</h3>
+                    <p class="text-gray-600">
+                        We installed an A++ efficiency heat pump designed specifically for  
+                        compact urban properties. The installation took just 2 days, and  
+                        the system’s ultra-quiet operation made it an ideal upgrade for  
+                        their home. The new setup ensured better airflow, improved comfort  
+                        and significantly reduced noise.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold mb-3">The Results</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li>• Annual energy savings of approximately £750</li>
+                        <li>• 45% reduction in heating costs</li>
+                        <li>• A++ efficiency rating for long-term energy performance</li>
+                        <li>• Noticeably quieter system — “whisper quiet” operation</li>
+                        <li>• Full installation completed in just 2 days</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+   <!-- Modal for detailed case studies # 4 -->
+<div id="modal4" class="modal">
+    <div class="modal-content">
+        <div class="p-8">
+            <div class="flex justify-between items-start mb-6">
+                <h2 class="text-3xl font-bold">The Williams Family - Full Case Study</h2>
+                <button onclick="closeModal('modal4')" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-xl font-bold mb-3">The Challenge</h3>
+                    <p class="text-gray-600">
+                        Living in a 3-bed bungalow in coastal Cornwall, the Williams Family needed a 
+                        heating system capable of handling the salty, humid environment. Their old 
+                        setup struggled with efficiency and required frequent maintenance due to 
+                        coastal air exposure. They wanted something reliable, energy-efficient, and 
+                        built to last.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold mb-3">The Solution</h3>
+                    <p class="text-gray-600">
+                        We installed a high-performance A+++ rated heat pump specifically engineered 
+                        for coastal conditions. Its corrosion-resistant components ensured durability, 
+                        while the smart control system optimised comfort and efficiency. Installation 
+                        was completed in just 3 days with no disruption to the family’s routine.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold mb-3">The Results</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li>• Annual savings of approximately £1,200</li>
+                        <li>• 62% reduction in heating costs</li>
+                        <li>• A+++ efficiency rating for maximum performance</li>
+                        <li>• Strong reliability even in coastal, salty air conditions</li>
+                        <li>• Full installation completed in just 3 days</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+   <!-- Modal for detailed case studies # 5 -->
+<div id="modal5" class="modal">
+    <div class="modal-content">
+        <div class="p-8">
+            <div class="flex justify-between items-start mb-6">
+                <h2 class="text-3xl font-bold">The Patel Family - Full Case Study</h2>
+                <button onclick="closeModal('modal5')" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="space-y-6">
+
+                <!-- Challenge -->
+                <div>
+                    <h3 class="text-xl font-bold mb-3">The Challenge</h3>
+                    <p class="text-gray-600">
+                        Living in a 5-bed detached suburban home in London, the Patel Family wanted to make
+                        their newly built home more energy-efficient. Their goal was to reduce long-term heating
+                        costs while integrating everything seamlessly with their existing smart-home automation
+                        system.
+                    </p>
+                </div>
+
+                <!-- Solution -->
+                <div>
+                    <h3 class="text-xl font-bold mb-3">The Solution</h3>
+                    <p class="text-gray-600">
+                        We installed a high-efficiency A+++ rated heat pump that paired perfectly with their
+                        smart home system. The entire setup was optimised for maximum comfort, energy-saving,
+                        and quiet operation. Installation took only 4 days with zero disruption.
+                    </p>
+                </div>
+
+                <!-- Results -->
+                <div>
+                    <h3 class="text-xl font-bold mb-3">The Results</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li>• Approx. £1,650 in annual heating savings</li>
+                        <li>• 70% reduction in energy costs</li>
+                        <li>• Top-tier A+++ efficiency rating</li>
+                        <li>• Fully integrated smart-home compatible system</li>
+                        <li>• Completed in just 4 days</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+   <!-- Modal for detailed case studies # 6 -->
+<div id="modal6" class="modal">
+    <div class="modal-content">
+        <div class="p-8">
+            <div class="flex justify-between items-start mb-6">
+                <h2 class="text-3xl font-bold">The Smith Family - Full Case Study</h2>
+                <button onclick="closeModal('modal6')" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="space-y-6">
+
+                <!-- Challenge -->
+                <div>
+                    <h3 class="text-xl font-bold mb-3">The Challenge</h3>
+                    <p class="text-gray-600">
+                        Living in a 3-bed semi-detached home in urban Birmingham, the Smith Family struggled
+                        with rising heating costs and an aging gas boiler. Their home was heating slowly,
+                        losing warmth quickly, and overall energy efficiency was becoming a major concern.
+                        They wanted a modern, low-maintenance, eco-friendly solution.
+                    </p>
+                </div>
+
+                <!-- Solution -->
+                <div>
+                    <h3 class="text-xl font-bold mb-3">The Solution</h3>
+                    <p class="text-gray-600">
+                        We replaced the outdated gas boiler with a high-efficiency A++ rated heat pump.
+                        The new system provides faster heating, better temperature retention, and greatly
+                        reduced carbon emissions. Installation was completed in just 2 days with minimal
+                        disturbance.
+                    </p>
+                </div>
+
+                <!-- Results -->
+                <div>
+                    <h3 class="text-xl font-bold mb-3">The Results</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li>• Approx. £1,100 in annual heating savings</li>
+                        <li>• 55% reduction in heating costs</li>
+                        <li>• A++ efficiency rating for improved performance</li>
+                        <li>• Faster heating and longer heat retention</li>
+                        <li>• Full installation completed in only 2 days</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold mb-4">
+                        <span class="text-white">Active</span><span class="text-orange-300">HeatPump</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Professional heat pump installation across the UK. 
+                        MCS certified with £7,500 government grant assistance.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="how-it-works.html" class="hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="products.html" class="hover:text-white transition-colors">Products</a></li>
+                        <li><a href="case-studies.html" class="hover:text-white transition-colors">Case Studies</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="how-it-works.html" class="hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="products.html" class="hover:text-white transition-colors">Products</a></li>
+                        <li><a href="case-studies.html" class="hover:text-white transition-colors">Case Studies</a></li>
+                        <li><a href="finance.html" class="hover:text-white transition-colors">Finance</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>📞 0800 123 4567</li>
+                        <li>✉️ info@activeheatpumps.co.uk</li>
+                        <li>🏢 123 Energy Street, London</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Active Heat Pumps. All rights reserved. | MCS Certified Installer | Company No: 12345678</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+    
+    <script>
+        // Case study filtering
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const caseStudies = document.querySelectorAll('.case-study-card');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filter = this.dataset.filter;
+                    
+                    caseStudies.forEach(study => {
+                        if (filter === 'all') {
+                            study.style.display = 'block';
+                        } else {
+                            const categories = study.dataset.category.split(' ');
+                            if (categories.includes(filter)) {
+                                study.style.display = 'block';
+                            } else {
+                                study.style.display = 'none';
+                            }
+                        }
+                    });
+                });
+            });
+        });
+        
+        // Modal functionality
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modal when clicking outside
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>

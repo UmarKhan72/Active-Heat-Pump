@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heat Pump Products & Solutions | Active Heat Pumps</title>
+    <meta name="description" content="Explore our range of premium heat pumps from leading manufacturers. Air source and ground source solutions for every home.">
+    <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+  <link rel="shortcut icon" href="favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+  <link rel="manifest" href="favicon/site.webmanifest">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-color: #1B4D4D;
+            --secondary-color: #B87333;
+            --accent-color: #87A96B;
+            --text-dark: #2C3E50;
+            --bg-light: #F8F9FA;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .filter-btn {
+            background: #e5e7eb;
+            color: var(--text-dark);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+        }
+        
+        .filter-btn:hover {
+            background: #d1d5db;
+        }
+        
+        .filter-btn.active:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+        }
+        
+        .efficiency-badge {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(27, 77, 77, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #e5e7eb;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #d1d5db;
+            transform: translateY(-1px);
+        }
+        
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+        
+        .nav-scrolled {
+       background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .comparison-table {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+        
+        .comparison-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .comparison-table tr:hover {
+            background: #f9fafb;
+        }
+        
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        
+        .spec-item:last-child {
+            border-bottom: none;
+        }
+
+        /* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+    .comparison-table {
+        overflow-x: auto;    
+        border-radius: 12px;
+        scrollbar-width: thin;  
+    }
+
+    .comparison-table::-webkit-scrollbar {
+        height: 8px;        
+    }
+
+    .comparison-table::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+    }
+
+    .comparison-table table {
+        width: 800px; 
+    }
+
+  
+    .comparison-table th,
+    .comparison-table td {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+}
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="main-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold">
+                        <span class="text-teal-700">Active</span><span class="text-orange-600">HeatPump</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-orange-600 transition-colors">Home</a>
+                    <a href="how-it-works.html" class="text-gray-700 hover:text-orange-600 transition-colors">How It Works</a>
+                    <a href="products.html" class="text-orange-600 font-semibold">Products</a>
+                    <a href="case-studies.html" class="text-gray-700 hover:text-orange-600 transition-colors">Case Studies</a>
+                    <a href="finance.html" class="text-gray-700 hover:text-orange-600 transition-colors">Finance</a>
+                    <a href="quote.html" class="bg-teal-700 text-white px-6 py-2 rounded-full font-semibold">Get Quote</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button class="mobile-menu-btn text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-16 right-0 w-64 h-screen bg-white shadow-lg md:hidden">
+            <div class="p-6 space-y-4">
+                <a href="index.html" class="block text-gray-700 hover:text-orange-600 transition-colors">Home</a>
+                <a href="how-it-works.html" class="block text-gray-700 hover:text-orange-600 transition-colors">How It Works</a>
+                <a href="products.html" class="block text-orange-600 font-semibold">Products</a>
+                <a href="case-studies.html" class="block text-gray-700 hover:text-orange-600 transition-colors">Case Studies</a>
+                <a href="finance.html" class="block text-gray-700 hover:text-orange-600 transition-colors">Finance</a>
+                <a href="quote.html" class="bg-teal-700 text-white px-6 py-2 rounded-full font-semibold block text-center mt-6">Get Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-r from-teal-700 to-orange-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="fade-up">
+                <h1 class="text-5xl font-bold text-white mb-6">Heat Pump Solutions</h1>
+                <p class="text-xl text-gray-200 max-w-3xl mx-auto">
+                    Premium heat pumps from leading manufacturers. Find the perfect solution for your home 
+                    with our expert guidance and professional installation.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Filters -->
+    <section class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8 fade-up">
+                <h2 class="text-3xl font-bold mb-4">Find Your Perfect Heat Pump</h2>
+                <p class="text-gray-600">Filter by your preferences to find the ideal solution</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-12 fade-up">
+                <button class="filter-btn active" data-filter="all">All Products</button>
+                <button class="filter-btn" data-filter="air-source">Air Source</button>
+                <button class="filter-btn" data-filter="ground-source">Ground Source</button>
+                <button class="filter-btn" data-filter="high-efficiency">High Efficiency</button>
+                <button class="filter-btn" data-filter="compact">Compact Size</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section class="pb-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card fade-up" data-category="air-source high-efficiency">
+                    <img src="resources/Aira.jpg" alt="Aira Heat Pump" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">Aira Heat Pump</h3>
+                            <span class="efficiency-badge">A+++</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Premium Swedish heat pump with exceptional efficiency and 15-year warranty. 
+                            Perfect for UK climate conditions.
+                        </p>
+                        
+                        <div class="space-y-2 mb-6">
+                            <div class="spec-item">
+                                <span class="text-gray-600">Efficiency:</span>
+                                <span class="font-semibold">A+++</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="text-gray-600">Output:</span>
+                                <span class="font-semibold">5-16kW</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="text-gray-600">Warranty:</span>
+                                <span class="font-semibold">15 years</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="text-gray-600">Noise Level:</span>
+                                <span class="font-semibold">38dB</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-3">
+                            <!-- <button class="btn-primary text-white px-4 py-2 rounded-lg font-semibold flex-1">
+                                Add to Quote
+                            </button> -->
+                            <a href="product-detail1.html" target="_blank" class="btn-primary text-white px-4 py-2 rounded-lg font-semibold flex-1" style="text-align: center;">
+                               Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card fade-up" data-category="air-source compact">
+                    <img src="resources/Daikin.png" alt="Daikin Altherma" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">Daikin Altherma</h3>
+                            <span class="efficiency-badge">A++</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Compact design ideal for smaller properties. Reliable performance 
+                            with advanced weather compensation technology.
+                        </p>
+                        
+                        <div class="space-y-2 mb-6">
+                            <div class="spec-item">
+                                <span class="text-gray-600">Efficiency:</span>
+                                <span class="font-semibold">A++</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="text-gray-600">Output:</span>
+                                <span class="font-semibold">4-12kW</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="text-gray-600">Warranty:</span>
+                                <span class="font-semibold">10 years</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="text-gray-600">Noise Level:</span>
+                                <span class="font-semibold">42dB</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-3">
+                            <!-- <button class="btn-primary text-white px-4 py-2 rounded-lg font-semibold flex-1">
+                                Add to Quote
+                            </button> -->
+                       <a href="product-detail1.html" target="_blank" class="btn-primary text-white px-4 py-2 rounded-lg font-semibold flex-1" style="text-align: center;">
+                               Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card fade-up" data-category="ground-source high-efficiency">
+                    <img src="resources/Viessmann.avif" alt="Viessmann Vitocal" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">Viessmann Vitocal</h3>
+                            <span class="efficiency-badge">A+++</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Ground source heat pump for maximum efficiency. Ideal for new builds 
+                            and properties with sufficient land space.
+                        </p>
+                        
+                        <div class="space-y-2 mb-6">
+                            <div class="spec-item">
+                                <span class="text-gray-600">Efficiency:</span>
+                                <span class="font-semibold">A+++</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="text-gray-600">Output:</span>
+                                <span class="font-semibold">6-18kW</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="text-gray-600">Warranty:</span>
+                                <span class="font-semibold">12 years</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="text-gray-600">Noise Level:</span>
+                                <span class="font-semibold">35dB</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-3">
+                            <!-- <button class="btn-primary text-white px-4 py-2 rounded-lg font-semibold flex-1">
+                                Add to Quote
+                            </button> -->
+                           <a href="product-detail1.html" target="_blank" class="btn-primary text-white px-4 py-2 rounded-lg font-semibold flex-1" style="text-align: center;">
+                               Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card fade-up" data-category="air-source high-efficiency">
+                    <img src="resources/Mitsubishi.webp" alt="Mitsubishi Ecodan" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">Mitsubishi Ecodan</h3>
+                            <span class="efficiency-badge">A++</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Proven reliability with advanced inverter technology. Excellent performance 
+                            in UK weather conditions with smart controls.
+                        </p>
+                        
+                        <div class="space-y-2 mb-6">
+                            <div class="spec-item">
+                                <span class="text-gray-600">Efficiency:</span>
+                                <span class="font-semibold">A++</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="text-gray-600">Output:</span>
+                                <span class="font-semibold">5-14kW</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="text-gray-600">Warranty:</span>
+                                <span class="font-semibold">10 years</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="text-gray-600">Noise Level:</span>
+                                <span class="font-semibold">40dB</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-3">
+                            <!-- <button class="btn-primary text-white px-4 py-2 rounded-lg font-semibold flex-1">
+                                Add to Quote
+                            </button> -->
+                         <a href="product-detail1.html" target="_blank" class="btn-primary text-white px-4 py-2 rounded-lg font-semibold flex-1" style="text-align: center;">
+                               Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card fade-up" data-category="air-source compact">
+                    <img src="resources/Samsung EHS.jpg" alt="Samsung EHS" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">Samsung EHS</h3>
+                            <span class="efficiency-badge">A++</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Sleek design with powerful performance. Features intelligent defrost 
+                            and weather-dependent heating control.
+                        </p>
+                        
+                        <div class="space-y-2 mb-6">
+                            <div class="spec-item">
+                                <span class="text-gray-600">Efficiency:</span>
+                                <span class="font-semibold">A++</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="text-gray-600">Output:</span>
+                                <span class="font-semibold">4-16kW</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="text-gray-600">Warranty:</span>
+                                <span class="font-semibold">7 years</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="text-gray-600">Noise Level:</span>
+                                <span class="font-semibold">39dB</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-3">
+                            <!-- <button class="btn-primary text-white px-4 py-2 rounded-lg font-semibold flex-1">
+                                Add to Quote
+                            </button> -->
+                           <a href="product-detail1.html" target="_blank" class="btn-primary text-white px-4 py-2 rounded-lg font-semibold flex-1" style="text-align: center;">
+                               Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card fade-up" data-category="ground-source high-efficiency">
+                    <img src="resources/NIBE.jpg" alt="NIBE Ground Source" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">NIBE Ground Source</h3>
+                            <span class="efficiency-badge">A+++</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Swedish engineering excellence for ultimate efficiency. 
+                            Perfect integration with underfloor heating systems.
+                        </p>
+                        
+                        <div class="space-y-2 mb-6">
+                            <div class="spec-item">
+                                <span class="text-gray-600">Efficiency:</span>
+                                <span class="font-semibold">A+++</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="text-gray-600">Output:</span>
+                                <span class="font-semibold">5-20kW</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="text-gray-600">Warranty:</span>
+                                <span class="font-semibold">15 years</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="text-gray-600">Noise Level:</span>
+                                <span class="font-semibold">32dB</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-3">
+                            <!-- <button class="btn-primary text-white px-4 py-2 rounded-lg font-semibold flex-1">
+                                Add to Quote
+                            </button> -->
+                         <a href="product-detail1.html" target="_blank" class="btn-primary text-white px-4 py-2 rounded-lg font-semibold flex-1" style="text-align: center;">
+                               Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-up">
+                <h2 class="text-4xl font-bold mb-4">Product Comparison</h2>
+                <p class="text-xl text-gray-600">
+                    Compare key specifications to find your ideal heat pump
+                </p>
+            </div>
+            
+            <div class="comparison-table fade-up">
+                <table class="w-full">
+                    <thead>
+                        <tr>
+                            <th class="text-left">Product</th>
+                            <th>Efficiency</th>
+                            <th>Output Range</th>
+                            <th>Warranty</th>
+                            <th>Noise Level</th>
+                            <th>Best For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-semibold">Aira Heat Pump</td>
+                            <td class="text-center">A+++</td>
+                            <td class="text-center">5-16kW</td>
+                            <td class="text-center">15 years</td>
+                            <td class="text-center">38dB</td>
+                            <td>All property types</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold">Daikin Altherma</td>
+                            <td class="text-center">A++</td>
+                            <td class="text-center">4-12kW</td>
+                            <td class="text-center">10 years</td>
+                            <td class="text-center">42dB</td>
+                            <td>Smaller properties</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold">Viessmann Vitocal</td>
+                            <td class="text-center">A+++</td>
+                            <td class="text-center">6-18kW</td>
+                            <td class="text-center">12 years</td>
+                            <td class="text-center">35dB</td>
+                            <td>New builds</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold">Mitsubishi Ecodan</td>
+                            <td class="text-center">A++</td>
+                            <td class="text-center">5-14kW</td>
+                            <td class="text-center">10 years</td>
+                            <td class="text-center">40dB</td>
+                            <td>Retrofit properties</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold">Samsung EHS</td>
+                            <td class="text-center">A++</td>
+                            <td class="text-center">4-16kW</td>
+                            <td class="text-center">7 years</td>
+                            <td class="text-center">39dB</td>
+                            <td>Modern homes</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold">NIBE Ground Source</td>
+                            <td class="text-center">A+++</td>
+                            <td class="text-center">5-20kW</td>
+                            <td class="text-center">15 years</td>
+                            <td class="text-center">32dB</td>
+                            <td>Large properties</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-teal-700 to-orange-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="fade-up">
+                <h2 class="text-4xl font-bold text-white mb-6">
+                    Need Help Choosing the Right Heat Pump?
+                </h2>
+                <p class="text-xl text-gray-200 mb-8 max-w-3xl mx-auto">
+                    Our experts will recommend the perfect heat pump for your property during your free home survey. 
+                    Get personalized advice and pricing.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="quote.html" class="bg-white text-teal-700 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-colors">
+                        Get Free Survey
+                    </a>
+                    <a href="tel:08001234567" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-teal-700 transition-colors">
+                        Call: 0800 123 4567
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold mb-4">
+                        <span class="text-white">Active</span><span class="text-orange-300">HeatPump</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Professional heat pump installation across the UK. 
+                        MCS certified with £7,500 government grant assistance.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="how-it-works.html" class="hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="products.html" class="hover:text-white transition-colors">Products</a></li>
+                        <li><a href="case-studies.html" class="hover:text-white transition-colors">Case Studies</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="how-it-works.html" class="hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="products.html" class="hover:text-white transition-colors">Products</a></li>
+                        <li><a href="case-studies.html" class="hover:text-white transition-colors">Case Studies</a></li>
+                        <li><a href="finance.html" class="hover:text-white transition-colors">Finance</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>📞 0800 123 4567</li>
+                        <li>✉️ info@activeheatpumps.co.uk</li>
+                        <li>🏢 123 Energy Street, London</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Active Heat Pumps. All rights reserved. | MCS Certified Installer | Company No: 12345678</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+    
+    <script>
+        // Product filtering functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const products = document.querySelectorAll('.product-card');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filter = this.dataset.filter;
+                    
+                    products.forEach(product => {
+                        if (filter === 'all') {
+                            product.style.display = 'block';
+                        } else {
+                            const categories = product.dataset.category.split(' ');
+                            if (categories.includes(filter)) {
+                                product.style.display = 'block';
+                            } else {
+                                product.style.display = 'none';
+                            }
+                        }
+                    });
+                });
+            });
+            
+            // Add to quote functionality
+            document.querySelectorAll('.btn-primary').forEach(btn => {
+                if (btn.textContent.includes('Add to Quote')) {
+                    btn.addEventListener('click', function() {
+                        // Simulate adding to quote
+                        const originalText = this.textContent;
+                        this.textContent = 'Added!';
+                        this.style.background = '#10b981';
+                        
+                        setTimeout(() => {
+                            this.textContent = originalText;
+                            this.style.background = '';
+                        }, 2000);
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

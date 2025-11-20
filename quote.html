@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Your Free Heat Pump Quote | Active Heat Pumps</title>
+    <meta name="description" content="Get a free, no-obligation quote for heat pump installation. Up to £7,500 government grant available. Professional MCS certified installers.">
+    <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+  <link rel="shortcut icon" href="favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+  <link rel="manifest" href="favicon/site.webmanifest">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-color: #1B4D4D;
+            --secondary-color: #B87333;
+            --accent-color: #87A96B;
+            --text-dark: #2C3E50;
+            --bg-light: #F8F9FA;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+        
+        .form-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .progress-bar-container {
+            background: #e5e7eb;
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            height: 100%;
+            width: 16.67%;
+            border-radius: 3px;
+            transition: width 0.4s ease;
+        }
+        
+        .form-step {
+            min-height: 500px;
+            padding: 3rem;
+        }
+        
+        .form-step.hidden {
+            display: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(27, 77, 77, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #e5e7eb;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #d1d5db;
+            transform: translateY(-1px);
+        }
+        
+        .property-type-card {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .property-type-card:hover {
+            border-color: var(--primary-color);
+            background: #f0f9ff;
+        }
+        
+        .property-type-card.selected {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .heating-system-option {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .heating-system-option:hover {
+            border-color: var(--primary-color);
+            background: #f0f9ff;
+        }
+        
+        .heating-system-option.selected {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .savings-preview {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .nav-scrolled {
+           background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="main-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold">
+                        <span class="text-teal-700">Active</span><span class="text-orange-600">HeatPump</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-orange-600 transition-colors">Home</a>
+                    <a href="how-it-works.html" class="text-gray-700 hover:text-orange-600 transition-colors">How It Works</a>
+                    <a href="products.html" class="text-gray-700 hover:text-orange-600 transition-colors">Products</a>
+                    <a href="case-studies.html" class="text-gray-700 hover:text-orange-600 transition-colors">Case Studies</a>
+                    <a href="finance.html" class="text-gray-700 hover:text-orange-600 transition-colors">Finance</a>
+                    <a href="quote.html" class="bg-teal-700 text-white px-6 py-2 rounded-full font-semibold">Get Quote</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button class="mobile-menu-btn text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-16 right-0 w-64 h-screen bg-white shadow-lg md:hidden">
+            <div class="p-6 space-y-4">
+                <a href="index.html" class="block text-gray-700 hover:text-orange-600 transition-colors">Home</a>
+                <a href="how-it-works.html" class="block text-gray-700 hover:text-orange-600 transition-colors">How It Works</a>
+                <a href="products.html" class="block text-gray-700 hover:text-orange-600 transition-colors">Products</a>
+                <a href="case-studies.html" class="block text-gray-700 hover:text-orange-600 transition-colors">Case Studies</a>
+                <a href="finance.html" class="block text-gray-700 hover:text-orange-600 transition-colors">Finance</a>
+                <a href="quote.html" class="bg-teal-700 text-white px-6 py-2 rounded-full font-semibold block text-center mt-6">Get Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-12">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold mb-4">Get Your Free Heat Pump Quote</h1>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Complete our quick 2-minute form to receive your personalized quote with £7,500 government grant included.
+                </p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="mb-8">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm font-medium text-gray-600">Step <span id="current-step">1</span> of 6</span>
+                    <span class="text-sm font-medium text-gray-600" id="progress-text">Postcode & Address</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+            </div>
+
+            <!-- Form Container -->
+            <div class="form-container">
+                <form id="quote-form">
+                    <!-- Step 1: Postcode & Address -->
+                    <div class="form-step" data-step="1">
+                        <h2 class="text-2xl font-bold mb-6">Where is your property located?</h2>
+                        <p class="text-gray-600 mb-8">Enter your postcode to check eligibility for government grants in your area.</p>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <label for="postcode" class="block text-sm font-medium text-gray-700 mb-2">Postcode *</label>
+                                <input type="text" id="postcode" name="postcode" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                                       placeholder="e.g., SW1A 1AA">
+                            </div>
+                            
+                            <div>
+                                <label for="address-select" class="block text-sm font-medium text-gray-700 mb-2">Select Your Address *</label>
+                                <select id="address-select" name="address" required
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                                    <option value="">Enter postcode above to see addresses</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end mt-8">
+                            <button type="button" class="next-step btn-primary text-white px-8 py-3 rounded-full font-semibold">
+                                Next Step →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Property Type -->
+                    <div class="form-step hidden" data-step="2">
+                        <h2 class="text-2xl font-bold mb-6">What type of property do you have?</h2>
+                        <p class="text-gray-600 mb-8">Select the property type that best describes your home.</p>
+                        
+                        <div class="grid md:grid-cols-2 gap-4 mb-8">
+                            <div class="property-type-card" data-type="detached">
+                                <div class="w-16 h-16 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <svg class="w-8 h-8 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="font-semibold">Detached House</h3>
+                            </div>
+                            
+                            <div class="property-type-card" data-type="semi-detached">
+                                <div class="w-16 h-16 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <svg class="w-8 h-8 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="font-semibold">Semi-Detached</h3>
+                            </div>
+                            
+                            <div class="property-type-card" data-type="terraced">
+                                <div class="w-16 h-16 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <svg class="w-8 h-8 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="font-semibold">Terraced House</h3>
+                            </div>
+                            
+                            <div class="property-type-card" data-type="flat">
+                                <div class="w-16 h-16 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <svg class="w-8 h-8 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 002 2h4a2 2 0 002-2m-6-10a2 2 0 012-2h4a2 2 0 012 2m-6 10v4m0-4H9m6 4v-4m0 4h-6"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="font-semibold">Flat/Apartment</h3>
+                            </div>
+                        </div>
+                        
+                        <input type="hidden" id="property-type" name="property-type" required>
+                        
+                        <div class="flex justify-between mt-8">
+                            <button type="button" class="prev-step btn-secondary px-8 py-3 rounded-full font-semibold">
+                                ← Previous
+                            </button>
+                            <button type="button" class="next-step btn-primary text-white px-8 py-3 rounded-full font-semibold">
+                                Next Step →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Current Heating System -->
+                    <div class="form-step hidden" data-step="3">
+                        <h2 class="text-2xl font-bold mb-6">What's your current heating system?</h2>
+                        <p class="text-gray-600 mb-8">This helps us calculate your potential savings accurately.</p>
+                        
+                        <div class="space-y-4">
+                            <div class="heating-system-option" data-system="gas">
+                                <div class="w-12 h-12 bg-gray-200 rounded-full mr-4 flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold">Gas Boiler</h3>
+                                    <p class="text-sm text-white-600">Most common in UK homes</p>
+                                </div>
+                            </div>
+                            
+                            <div class="heating-system-option" data-system="oil">
+                                <div class="w-12 h-12 bg-gray-200 rounded-full mr-4 flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold">Oil Heating</h3>
+                                    <p class="text-sm text-white-600">Common in rural areas</p>
+                                </div>
+                            </div>
+                            
+                            <div class="heating-system-option" data-system="electric">
+                                <div class="w-12 h-12 bg-gray-200 rounded-full mr-4 flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold">Electric Heating</h3>
+                                    <p class="text-sm text-white-600">Storage heaters, panel heaters</p>
+                                </div>
+                            </div>
+                            
+                            <div class="heating-system-option" data-system="lpg">
+                                <div class="w-12 h-12 bg-gray-200 rounded-full mr-4 flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold">LPG Boiler</h3>
+                                    <p class="text-sm text-white-600">Liquefied petroleum gas</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <input type="hidden" id="current-heating" name="current-heating" required>
+                        
+                        <div class="flex justify-between mt-8">
+                            <button type="button" class="prev-step btn-secondary px-8 py-3 rounded-full font-semibold">
+                                ← Previous
+                            </button>
+                            <button type="button" class="next-step btn-primary text-white px-8 py-3 rounded-full font-semibold">
+                                Next Step →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Property Details -->
+                    <div class="form-step hidden" data-step="4">
+                        <h2 class="text-2xl font-bold mb-6">Tell us about your property</h2>
+                        <p class="text-gray-600 mb-8">This helps us recommend the right heat pump size for optimal efficiency.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="bedrooms" class="block text-sm font-medium text-gray-700 mb-2">Number of Bedrooms *</label>
+                                    <select id="bedrooms" name="bedrooms" required
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                                        <option value="">Select bedrooms</option>
+                                        <option value="1">1 bedroom</option>
+                                        <option value="2">2 bedrooms</option>
+                                        <option value="3">3 bedrooms</option>
+                                        <option value="4">4 bedrooms</option>
+                                        <option value="5">5+ bedrooms</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label for="bathrooms" class="block text-sm font-medium text-gray-700 mb-2">Number of Bathrooms *</label>
+                                    <select id="bathrooms" name="bathrooms" required
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                                        <option value="">Select bathrooms</option>
+                                        <option value="1">1 bathroom</option>
+                                        <option value="2">2 bathrooms</option>
+                                        <option value="3">3 bathrooms</option>
+                                        <option value="4">4+ bathrooms</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="property-age" class="block text-sm font-medium text-gray-700 mb-2">Property Age *</label>
+                                <select id="property-age" name="property-age" required
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                                    <option value="">Select property age</option>
+                                    <option value="new">New build (2010 onwards)</option>
+                                    <option value="modern">Modern (1990-2009)</option>
+                                    <option value="older">Older (1960-1989)</option>
+                                    <option value="period">Period (Pre-1960)</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-4">Insulation Quality *</label>
+                                <div class="space-y-3">
+                                    <label class="flex items-center">
+                                        <input type="radio" name="insulation" value="excellent" required
+                                               class="mr-3 text-teal-600 focus:ring-teal-500">
+                                        <span>Excellent (Well insulated, double glazing)</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="insulation" value="good" required
+                                               class="mr-3 text-teal-600 focus:ring-teal-500">
+                                        <span>Good (Some insulation, mostly double glazing)</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="insulation" value="average" required
+                                               class="mr-3 text-teal-600 focus:ring-teal-500">
+                                        <span>Average (Basic insulation)</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="insulation" value="poor" required
+                                               class="mr-3 text-teal-600 focus:ring-teal-500">
+                                        <span>Poor (Little/no insulation, single glazing)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between mt-8">
+                            <button type="button" class="prev-step btn-secondary px-8 py-3 rounded-full font-semibold">
+                                ← Previous
+                            </button>
+                            <button type="button" class="next-step btn-primary text-white px-8 py-3 rounded-full font-semibold">
+                                Next Step →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Contact Details -->
+                    <div class="form-step hidden" data-step="5">
+                        <h2 class="text-2xl font-bold mb-6">Your contact details</h2>
+                        <p class="text-gray-600 mb-8">We'll use this information to send your personalized quote and arrange your free survey.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="first-name" class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+                                    <input type="text" id="first-name" name="first-name" required
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                                </div>
+                                
+                                <div>
+                                    <label for="last-name" class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                                    <input type="text" id="last-name" name="last-name" required
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                                <input type="email" id="email" name="email" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label for="preferred-date" class="block text-sm font-medium text-gray-700 mb-2">Preferred Survey Date</label>
+                                <input type="date" id="preferred-date" name="preferred-date"
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label class="flex items-start">
+                                    <input type="checkbox" name="marketing-consent" class="mr-3 mt-1 text-teal-600 focus:ring-teal-500">
+                                    <span class="text-sm text-gray-600">
+                                        I'd like to receive occasional updates about energy-saving tips and special offers. 
+                                        I can unsubscribe at any time.
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between mt-8">
+                            <button type="button" class="prev-step btn-secondary px-8 py-3 rounded-full font-semibold">
+                                ← Previous
+                            </button>
+                            <button type="button" class="next-step btn-primary text-white px-8 py-3 rounded-full font-semibold">
+                                Get My Quote →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 6: Quote Summary -->
+                    <div class="form-step hidden" data-step="6">
+                        <div class="text-center mb-8">
+                            <div class="w-20 h-20 bg-green-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <h2 class="text-3xl font-bold mb-4">Thank You!</h2>
+                            <p class="text-xl text-gray-600 mb-8">Your quote is being prepared. Here's what happens next:</p>
+                        </div>
+                        
+                        <div class="savings-preview mb-8">
+                            <h3 class="text-2xl font-bold mb-4">Your Estimated Savings</h3>
+                            <div class="text-5xl font-bold mb-2" id="final-savings">£850</div>
+                            <div class="text-xl mb-4">Per Year</div>
+                            <div class="text-sm opacity-90">
+                                Based on your property details and current heating system
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-50 rounded-lg p-6 mb-8">
+                            <h4 class="font-bold mb-4">What happens next?</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-teal-100 rounded-full flex items-center justify-center mr-4">
+                                        <span class="text-teal-600 font-bold text-sm">1</span>
+                                    </div>
+                                    <span>We'll email your detailed quote within 24 hours</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-teal-100 rounded-full flex items-center justify-center mr-4">
+                                        <span class="text-teal-600 font-bold text-sm">2</span>
+                                    </div>
+                                    <span>Our surveyor will contact you to arrange a free home survey</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-teal-100 rounded-full flex items-center justify-center mr-4">
+                                        <span class="text-teal-600 font-bold text-sm">3</span>
+                                    </div>
+                                    <span>We'll help you apply for the £7,500 government grant</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <a href="index.html" class="btn-primary text-white px-8 py-3 rounded-full font-semibold mr-4">
+                                Return to Home
+                            </a>
+                            <a href="tel:08001234567" class="bg-gray-200 text-gray-700 px-8 py-3 rounded-full font-semibold">
+                                Call Us: 0800 123 4567
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold mb-4">
+                        <span class="text-white">Active</span><span class="text-orange-300">HeatPump</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Professional heat pump installation across the UK. 
+                        MCS certified with £7,500 government grant assistance.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="how-it-works.html" class="hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="products.html" class="hover:text-white transition-colors">Products</a></li>
+                        <li><a href="case-studies.html" class="hover:text-white transition-colors">Case Studies</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                 <ul class="space-y-2 text-gray-400">
+                        <li><a href="how-it-works.html" class="hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="products.html" class="hover:text-white transition-colors">Products</a></li>
+                        <li><a href="case-studies.html" class="hover:text-white transition-colors">Case Studies</a></li>
+                        <li><a href="finance.html" class="hover:text-white transition-colors">Finance</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>📞 0800 123 4567</li>
+                        <li>✉️ info@activeheatpumps.co.uk</li>
+                        <li>🏢 123 Energy Street, London</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Active Heat Pumps. All rights reserved. | MCS Certified Installer | Company No: 12345678</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+    
+    <script>
+        // Property type selection
+        document.querySelectorAll('.property-type-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.property-type-card').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                document.getElementById('property-type').value = this.dataset.type;
+            });
+        });
+        
+        // Heating system selection
+        document.querySelectorAll('.heating-system-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.heating-system-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+                document.getElementById('current-heating').value = this.dataset.system;
+            });
+        });
+        
+        // Update progress text
+        function updateProgressText(step) {
+            const progressTexts = [
+                'Postcode & Address',
+                'Property Type',
+                'Current Heating System',
+                'Property Details',
+                'Contact Information',
+                'Quote Summary'
+            ];
+            
+            document.getElementById('progress-text').textContent = progressTexts[step - 1];
+            document.getElementById('current-step').textContent = step;
+        }
+        
+        // Override nextStep and prevStep to update progress text
+        document.addEventListener('DOMContentLoaded', function() {
+            const originalNextStep = window.HeatPumpApp?.prototype?.nextStep;
+            const originalPrevStep = window.HeatPumpApp?.prototype?.prevStep;
+            
+            if (originalNextStep) {
+                window.HeatPumpApp.prototype.nextStep = function() {
+                    originalNextStep.call(this);
+                    updateProgressText(this.currentStep);
+                };
+            }
+            
+            if (originalPrevStep) {
+                window.HeatPumpApp.prototype.prevStep = function() {
+                    originalPrevStep.call(this);
+                    updateProgressText(this.currentStep);
+                };
+            }
+        });
+    </script>
+</body>
+</html>

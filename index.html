@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active Heat Pumps - Cut Energy Bills by 75% | £7,500 Government Grant Available</title>
+    <meta name="description" content="Professional heat pump installation across the UK. Save up to 75% on energy bills with £7,500 government grant. MCS certified installers. Get your free quote today.">
+    <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+  <link rel="shortcut icon" href="favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+  <link rel="manifest" href="favicon/site.webmanifest">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+    
+    <!-- ECharts for calculator -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-color: #1B4D4D;
+            --secondary-color: #B87333;
+            --accent-color: #87A96B;
+            --text-dark: #2C3E50;
+            --bg-light: #F8F9FA;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+        
+        .hero-bg {
+            /* background: linear-gradient(135deg, rgba(27, 77, 77, 0.9), rgba(184, 115, 51, 0.8)),
+                        url('resources/hero-bg.jpg'); */
+            background: linear-gradient(135deg, rgb(27 77 77 / 68%), rgb(184 115 51 / 55%)), url(resources/hero-bg.jpg);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(27, 77, 77, 0.3);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary-color), #D4A574);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(184, 115, 51, 0.3);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-scrolled {
+             --tw-bg-opacity: 1;
+    background-color: rgb(17 24 39 / var(--tw-bg-opacity, 1));
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+        
+        .counter {
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+        
+        .trust-badge {
+            background: white;
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .trust-badge:hover {
+            border-color: var(--secondary-color);
+            transform: scale(1.05);
+        }
+        
+        .calculator-card {
+            /* background: #fff; */
+            background: #ffffffbe;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        @media (min-width: 1024px) {
+        .leading-tight {
+                font-size: 3rem !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-attachment: scroll;
+            }
+            .text-white > h1 {
+                font-size: 22px;
+            }
+            .text-xl {
+                 font-size: 16px !important;
+            }
+             .leading-relaxed {
+                line-height: normal !important;
+            }
+        }
+
+  input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(to right, #1abf8b 0%, #1abf8b var(--val), #ffffff var(--val), #ffffff 100%);
+}
+
+/* Update fill dynamically */
+input[type="range"]:focus,
+input[type="range"] {
+  --val: calc((var(--value) - var(--min)) / (var(--max) - var(--min)) * 100%);
+}
+
+/* JS-compatible variables */
+input[type="range"] {
+  --min: 0;
+  --max: 100;
+  --value: 50;
+}
+
+/* Thumb */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  background: #ffffff;
+  border-radius: 50%;
+  border: 3px solid #1abf8b;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  margin-top: -6px;
+  transition: 0.2s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+/* Firefox */
+input[type="range"]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  background: #ffffff;
+  border-radius: 50%;
+  border: 3px solid #1abf8b;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+
+
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="main-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-white">
+                        <span class="text-white">Active</span><span class="text-orange-300">HeatPump</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-white hover:text-orange-300 transition-colors">Home</a>
+                    <a href="how-it-works.html" class="text-white hover:text-orange-300 transition-colors">How It Works</a>
+                    <a href="products.html" class="text-white hover:text-orange-300 transition-colors">Products</a>
+                    <a href="case-studies.html" class="text-white hover:text-orange-300 transition-colors">Case Studies</a>
+                    <a href="finance.html" class="text-white hover:text-orange-300 transition-colors">Finance</a>
+                    <a href="quote.html" class="btn-primary text-white px-6 py-2 rounded-full font-semibold">Get Quote</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button class="mobile-menu-btn text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-16 right-0 w-64 h-screen bg-white shadow-lg md:hidden">
+            <div class="p-6 space-y-4">
+                <a href="#home" class="block text-gray-700 hover:text-orange-500 transition-colors">Home</a>
+                <a href="how-it-works.html" class="block text-gray-700 hover:text-orange-500 transition-colors">How It Works</a>
+                <a href="products.html" class="block text-gray-700 hover:text-orange-500 transition-colors">Products</a>
+                <a href="case-studies.html" class="block text-gray-700 hover:text-orange-500 transition-colors">Case Studies</a>
+                <a href="finance.html" class="block text-gray-700 hover:text-orange-500 transition-colors">Finance</a>
+                <a href="quote.html" class="btn-primary text-white px-6 py-2 rounded-full font-semibold block text-center mt-6">Get Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Hero Content -->
+                <div class="text-white">
+                    <h1 class="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                        <span class="hero-typewriter"></span>
+                    </h1>
+                    <p class="text-xl lg:text-2xl mb-8 text-gray-200 leading-relaxed">
+                        Professional heat pump installation with up to £7,500 government funding. 
+                        Join 250,000+ UK homeowners saving on energy bills.
+                    </p>
+                    
+                    <!-- Trust Signals -->
+                    <div class="flex flex-wrap gap-4 mb-8">
+                        <div class="trust-badge">
+                            <div class="text-2xl font-bold text-green-600">£7,500</div>
+                            <div class="text-sm text-gray-600">Government Grant</div>
+                        </div>
+                        <div class="trust-badge">
+                            <div class="text-2xl font-bold text-blue-600">MCS</div>
+                            <div class="text-sm text-gray-600">Certified</div>
+                        </div>
+                        <div class="trust-badge">
+                            <div class="text-2xl font-bold text-purple-600">4.9★</div>
+                            <div class="text-sm text-gray-600">Trustpilot</div>
+                        </div>
+                    </div>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="quote.html" class="btn-primary text-white px-8 py-4 rounded-full font-semibold text-lg text-center">
+                            Get Free Quote
+                        </a>
+                        <a href="tel:08001234567" class="btn-secondary text-white px-8 py-4 rounded-full font-semibold text-lg text-center">
+                            Call Free: 0800 123 4567
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Hero Image/Calculator -->
+                <div class="fade-up">
+                    <div class="calculator-card">
+                        <h3 class="text-2xl font-bold mb-6 text-center">Calculate Your Savings</h3>
+                        
+                        <div id="savings-calculator">
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium mb-2">Current Monthly Energy Spend</label>
+                                <input type="range" id="current-spend" class="calculator-slider w-full" 
+                                       min="50" max="500" value="150" step="10">
+                                <div class="flex justify-between text-sm text-gray-500 mt-1">
+                                    <span>£50</span>
+                                    <span id="current-spend-display">£150</span>
+                                    <span>£500</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium mb-2">Property Size (sq ft)</label>
+                                <input type="range" id="property-size" class="calculator-slider w-full" 
+                                       min="500" max="3000" value="1200" step="50">
+                                <div class="flex justify-between text-sm text-gray-500 mt-1">
+                                    <span>500</span>
+                                    <span id="property-size-display">1200</span>
+                                    <span>3000</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium mb-2">Current Heating System</label>
+                                <select id="heating-type" class="w-full p-3 border border-gray-300 rounded-lg">
+                                    <option value="gas">Gas Boiler</option>
+                                    <option value="oil">Oil Heating</option>
+                                    <option value="electric">Electric Heating</option>
+                                    <option value="lpg">LPG Boiler</option>
+                                </select>
+                            </div>
+                            
+                            <div class="savings-result text-center">
+                                <div class="text-4xl font-bold gradient-text savings-amount">£450</div>
+                                <div class="text-gray-600">Estimated Annual Savings</div>
+                                <a href="quote.html" class="btn-primary text-white px-6 py-3 rounded-full font-semibold mt-4 inline-block">
+                                    Get Your Exact Quote
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Statistics -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="stats-grid fade-up">
+                <div class="stat-item">
+                    <div class="counter text-4xl font-bold mb-2" data-target="250000" data-suffix="+"></div>
+                    <div class="text-gray-600">UK Installations</div>
+                </div>
+                <div class="stat-item">
+                    <div class="counter text-4xl font-bold mb-2" data-target="75" data-suffix="%"></div>
+                    <div class="text-gray-600">Max Energy Savings</div>
+                </div>
+                <div class="stat-item">
+                    <div class="counter text-4xl font-bold mb-2" data-target="4.9" data-suffix="★"></div>
+                    <div class="text-gray-600">Customer Rating</div>
+                </div>
+                <div class="stat-item">
+                    <div class="counter text-4xl font-bold mb-2" data-target="15" data-suffix=" yrs"></div>
+                    <div class="text-gray-600">Warranty</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Benefits -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-up">
+                <h2 class="text-4xl font-bold mb-4">Why Choose Active Heat Pumps?</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Professional installation with guaranteed savings and comprehensive support
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg fade-up">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Save Up to £1,400/year</h3>
+                    <p class="text-gray-600">Reduce your energy bills by up to 75% with efficient heat pump technology</p>
+                </div>
+                
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg fade-up">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">£7,500 Government Grant</h3>
+                    <p class="text-gray-600">Access the Boiler Upgrade Scheme with our expert application assistance</p>
+                </div>
+                
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg fade-up">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">15-Year Warranty</h3>
+                    <p class="text-gray-600">Comprehensive warranty covering parts, labour, and performance guarantees</p>
+                </div>
+                
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg fade-up">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">7-Day Installation</h3>
+                    <p class="text-gray-600">Fast, professional installation with minimal disruption to your home</p>
+                </div>
+                
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg fade-up">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">MCS Certified</h3>
+                    <p class="text-gray-600">Government-approved installers ensuring quality and eligibility for grants</p>
+                </div>
+                
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg fade-up">
+                    <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">24/7 Support</h3>
+                    <p class="text-gray-600">Round-the-clock customer support and emergency callout service</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Testimonials -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-up">
+                <h2 class="text-4xl font-bold mb-4">What Our Customers Say</h2>
+                <p class="text-xl text-gray-600">
+                    Over 2,000 five-star reviews from satisfied UK homeowners
+                </p>
+            </div>
+            
+            <div class="splide" id="testimonial-carousel">
+                <div class="splide__track">
+                    <ul class="splide__list">
+                        <li class="splide__slide">
+                            <div class="testimonial-card mx-auto max-w-2xl">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 bg-gray-300 rounded-full mr-4">
+                                         <img style="border-radius: 50px;" src="resources/Sarah.jpg" alt="" srcset="">
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold">Sarah Johnson</div>
+                                        <div class="text-gray-600 text-sm">Oxford</div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 mb-4">
+                                    "Absolutely fantastic service from start to finish. The team was professional, 
+                                    efficient, and our energy bills have dropped by 60% since installation. 
+                                    Highly recommend!"
+                                </p>
+                                <div class="flex text-yellow-400">
+                                    ★★★★★
+                                </div>
+                            </div>
+                        </li>
+                        
+                        <li class="splide__slide">
+                            <div class="testimonial-card mx-auto max-w-2xl">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 bg-gray-300 rounded-full mr-4">
+                                            <img style="border-radius: 50px;" src="resources/Chen.jpg" alt="" srcset="">
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold">Michael Chen</div>
+                                        <div class="text-gray-600 text-sm">Manchester</div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 mb-4">
+                                    "The installation was seamless and the savings are incredible. We're saving 
+                                    over £1,200 per year on our energy bills. The £7,500 grant made it very affordable."
+                                </p>
+                                <div class="flex text-yellow-400">
+                                    ★★★★★
+                                </div>
+                            </div>
+                        </li>
+                        
+                        <li class="splide__slide">
+                            <div class="testimonial-card mx-auto max-w-2xl">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 bg-gray-300 rounded-full mr-4">
+                                        <img style="border-radius: 50px;" src="resources/Emma.jpg" alt="" srcset="">
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold">Emma Thompson</div>
+                                        <div class="text-gray-600 text-sm">Edinburgh</div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 mb-4">
+                                    "Professional installation, great communication throughout, and our home is 
+                                    warmer than ever. The 15-year warranty gives us complete peace of mind."
+                                </p>
+                                <div class="flex text-yellow-400">
+                                    ★★★★★
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-teal-700 to-orange-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="fade-up">
+                <h2 class="text-4xl font-bold text-white mb-6">
+                    Ready to Cut Your Energy Bills?
+                </h2>
+                <p class="text-xl text-gray-200 mb-8 max-w-3xl mx-auto">
+                    Join thousands of UK homeowners saving money with professional heat pump installation. 
+                    Get your free quote and start saving today.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="quote.html" class="bg-white text-teal-700 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-colors">
+                        Get Free Quote
+                    </a>
+                    <a href="tel:08001234567" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-teal-700 transition-colors">
+                        Call: 0800 123 4567
+                    </a>
+                </div>
+                
+                <div class="mt-8 text-gray-200">
+                    <p class="text-sm">✓ Free home survey ✓ No obligation quote ✓ MCS certified installers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold mb-4">
+                        <span class="text-white">Active</span><span class="text-orange-300">HeatPump</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Professional heat pump installation across the UK. 
+                        MCS certified with £7,500 government grant assistance.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="how-it-works.html" class="hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="products.html" class="hover:text-white transition-colors">Products</a></li>
+                        <li><a href="case-studies.html" class="hover:text-white transition-colors">Case Studies</a></li>
+                        <li><a href="finance.html" class="hover:text-white transition-colors">Finance</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="how-it-works.html" class="hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="products.html" class="hover:text-white transition-colors">Products</a></li>
+                        <li><a href="case-studies.html" class="hover:text-white transition-colors">Case Studies</a></li>
+                        <li><a href="finance.html" class="hover:text-white transition-colors">Finance</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>📞 0800 123 4567</li>
+                        <li>✉️ info@activeheatpumps.co.uk</li>
+                        <li>🏢 123 Energy Street, London</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Active Heat Pumps. All rights reserved. | MCS Certified Installer | Company No: 12345678</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+    
+    <script>
+        // Update calculator display values
+        document.getElementById('current-spend').addEventListener('input', function() {
+            document.getElementById('current-spend-display').textContent = '£' + this.value;
+        });
+        
+        document.getElementById('property-size').addEventListener('input', function() {
+            document.getElementById('property-size-display').textContent = this.value;
+        });
+
+
+        document.querySelectorAll('input[type="range"]').forEach(slider => {
+  slider.style.setProperty('--min', slider.min);
+  slider.style.setProperty('--max', slider.max);
+  slider.style.setProperty('--value', slider.value);
+
+  slider.addEventListener('input', () => {
+    slider.style.setProperty('--value', slider.value);
+  });
+});
+
+    </script>
+</body>
+</html>

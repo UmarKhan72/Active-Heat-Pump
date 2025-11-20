@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Detail - Premium Heat Pump</title>
+    <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+  <link rel="shortcut icon" href="favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+  <link rel="manifest" href="favicon/site.webmanifest">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+    
+    <!-- ECharts for calculator -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+
+    /* --------------------------
+       ROOT COLORS (Your Theme)
+    ---------------------------*/
+    :root {
+        --primary-color: #1B4D4D;
+        --secondary-color: #B87333;
+        --accent-color: #87A96B;
+        --text-dark: #2C3E50;
+        --bg-light: #F8F9FA;
+        --radius: 16px;
+    }
+
+    body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        background: var(--bg-light);
+        color: var(--text-dark);
+    }
+
+     .main-nav {
+             --tw-bg-opacity: 1;
+    background-color: rgb(17 24 39 / 23%);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(255, 255, 255, 0);
+        }
+
+    /* --------------------------
+       PREMIUM HERO SECTION
+    ---------------------------*/
+    .hero {
+        background: linear-gradient(135deg, rgba(27,77,77,0.85), rgba(184,115,51,0.65)),
+            url('resources/hero-bg.jpg') center/cover no-repeat;
+        padding: 150px 20px;
+        text-align: center;
+        color: white;
+    }
+    .hero h1 {
+        font-size: 45px;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+    .hero p {
+        opacity: 0.85;
+        font-size: 18px;
+    }
+
+    /* --------------------------
+       PAGE LAYOUT
+    ---------------------------*/
+    .container {
+        max-width: 1300px;
+        margin: auto;
+        padding: 40px 20px;
+    }
+
+    .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+    }
+
+    @media (max-width: 900px) {
+        .grid-2 {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* --------------------------
+       PRODUCT GALLERY
+    ---------------------------*/
+    .gallery {
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+    .gallery-main {
+        width: 100%;
+        height: 420px;
+        object-fit: cover;
+    }
+    .thumb-row {
+        display: flex;
+        gap: 12px;
+        margin-top: 12px;
+    }
+    .thumb {
+        width: 80px;
+        height: 70px;
+        border-radius: 10px;
+        object-fit: cover;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: 0.2s;
+    }
+    .thumb:hover {
+        border-color: var(--secondary-color);
+    }
+
+    /* --------------------------
+       PRODUCT INFO BOX
+    ---------------------------*/
+    .product-title {
+        font-size: 36px;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .price-box {
+        padding: 20px;
+        background: white;
+        border-left: 5px solid var(--secondary-color);
+        border-radius: var(--radius);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        margin: 20px 0;
+    }
+    .price-box h2 {
+        margin: 0;
+        font-size: 32px;
+        color: var(--primary-color);
+    }
+    .feature-list li {
+        margin-bottom: 12px;
+        font-size: 16px;
+        display: flex;
+        gap: 10px;
+    }
+
+    /* --------------------------
+       BUTTONS
+    ---------------------------*/
+    .btn {
+        padding: 14px 28px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+        color: white;
+    }
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(27,77,77,0.3);
+    }
+
+    .btn-secondary {
+        background: linear-gradient(135deg, var(--secondary-color), #d7a97a);
+        color: white;
+    }
+    .btn-secondary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(184,115,51,0.3);
+    }
+
+    /* --------------------------
+       TAB SECTION
+    ---------------------------*/
+    .tabs {
+        margin-top: 60px;
+    }
+
+    .tab-menu {
+        display: flex;
+        gap: 40px;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+    }
+
+    .tab-btn {
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        padding-bottom: 8px;
+    }
+    .tab-btn.active {
+        color: var(--secondary-color);
+        border-bottom: 3px solid var(--secondary-color);
+    }
+
+    .tab-content {
+        display: none;
+        padding: 20px 0;
+        animation: fade 0.3s ease-in-out;
+    }
+    .tab-content.active {
+        display: block;
+    }
+
+    @keyframes fade {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+    /* --------------------------
+       FAQ SECTION
+    ---------------------------*/
+    .faq-item {
+        background: white;
+        padding: 20px;
+        border-radius: var(--radius);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        margin-bottom: 15px;
+        cursor: pointer;
+    }
+    .faq-item h4 {
+        margin: 0;
+        font-weight: bold;
+    }
+    .faq-item p {
+        display: none;
+        margin-top: 10px;
+        color: #555;
+    }
+
+    footer {
+        margin-top: 120px;
+    }
+
+    /* ---------------------------
+        STICKY BOTTOM BAR
+    ----------------------------*/
+    /* .sticky-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 15px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+        z-index: 900;
+    } */
+
+</style>
+</head>
+<body>
+
+ <!-- Navigation -->
+    <nav class="main-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-white">
+                        <span class="text-white">Active</span><span class="text-orange-300">HeatPump</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-white hover:text-orange-300 transition-colors">Home</a>
+                    <a href="how-it-works.html" class="text-white hover:text-orange-300 transition-colors">How It Works</a>
+                    <a href="products.html" class="text-white hover:text-orange-300 transition-colors">Products</a>
+                    <a href="case-studies.html" class="text-white hover:text-orange-300 transition-colors">Case Studies</a>
+                    <a href="finance.html" class="text-white hover:text-orange-300 transition-colors">Finance</a>
+                    <a href="quote.html" class="btn-primary text-white px-6 py-2 rounded-full font-semibold">Get Quote</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button class="mobile-menu-btn text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-16 right-0 w-64 h-screen bg-white shadow-lg md:hidden">
+            <div class="p-6 space-y-4">
+                <a href="#home" class="block text-gray-700 hover:text-orange-500 transition-colors">Home</a>
+                <a href="how-it-works.html" class="block text-gray-700 hover:text-orange-500 transition-colors">How It Works</a>
+                <a href="products.html" class="block text-gray-700 hover:text-orange-500 transition-colors">Products</a>
+                <a href="case-studies.html" class="block text-gray-700 hover:text-orange-500 transition-colors">Case Studies</a>
+                <a href="finance.html" class="block text-gray-700 hover:text-orange-500 transition-colors">Finance</a>
+                <a href="quote.html" class="btn-primary text-white px-6 py-2 rounded-full font-semibold block text-center mt-6">Get Quote</a>
+            </div>
+        </div>
+    </nav>
+
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Premium Heat Pump System</h1>
+    <p>Efficient | Smart | Long-term Savings</p>
+</div>
+
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <div class="grid-2">
+
+        <!-- GALLERY -->
+        <div>
+            <img src="resources/Aira.jpg" class="gallery-main" id="mainImg">
+            <div class="thumb-row">
+                <img src="resources/Aira.jpg" class="thumb" onclick="changeImage(this)">
+                <img src="resources/Aira1.jpg" class="thumb" onclick="changeImage(this)">
+                <img src="resources/Aira2.webp" class="thumb" onclick="changeImage(this)">
+            </div>
+        </div>
+
+        <!-- PRODUCT INFO -->
+        <div>
+            <h2 class="product-title">Premium Heat Pump — 8kW / 12kW Options</h2>
+
+            <div class="price-box">
+                <h2>£4,000 – £6,500</h2>
+                <small>After £7,500 government grant</small>
+            </div>
+
+            <ul class="feature-list">
+                <li>✔ Saves up to 65% on energy bills</li>
+                <li>✔ 10-year warranty & free annual service</li>
+                <li>✔ Wi-Fi Smart Control + Mobile App</li>
+                <li>✔ Whisper-quiet operation</li>
+            </ul>
+
+            <div style="margin-top: 25px;">
+                <a href="quote.html" class="btn btn-primary">Book Now</a>
+                <!-- <a href="quote.html" class="btn btn-secondary">Book Survey</a> -->
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <!-- TABS -->
+    <div class="tabs">
+        <div class="tab-menu">
+            <div class="tab-btn active" onclick="openTab(0)">Overview</div>
+            <div class="tab-btn" onclick="openTab(1)">Specifications</div>
+            <div class="tab-btn" onclick="openTab(2)">Reviews</div>
+            <div class="tab-btn" onclick="openTab(3)">FAQ</div>
+        </div>
+
+        <div class="tab-content active">
+            <p>
+                This premium heat pump delivers top-tier efficiency, advanced compressor technology, 
+                and smart heat distribution designed for UK weather conditions.
+            </p>
+        </div>
+
+        <div class="tab-content">
+            <ul>
+                <li>Power Output: 8kW / 12kW</li>
+                <li>Energy Rating: A+++</li>
+                <li>Noise Level: 38dB Ultra-Quiet Mode</li>
+            </ul>
+        </div>
+
+        <div class="tab-content">
+            <p>⭐ ⭐ ⭐ ⭐ ⭐ — “Amazing performance, huge savings!”</p>
+        </div>
+
+        <div class="tab-content">
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <h4>Does it work in winter?</h4>
+                <p>Yes! Designed for efficient heating even at -15°C.</p>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <h4>How long is the installation?</h4>
+                <p>Usually completed within 1 day.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- STICKY BOTTOM BAR -->
+<!-- <div class="sticky-bar">
+    <div><b>From £4,000</b> after grant</div>
+    <button class="btn-primary btn">Book Survey</button>
+</div> -->
+
+   <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold mb-4">
+                        <span class="text-white">Active</span><span class="text-orange-300">HeatPump</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Professional heat pump installation across the UK. 
+                        MCS certified with £7,500 government grant assistance.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="how-it-works.html" class="hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="products.html" class="hover:text-white transition-colors">Products</a></li>
+                        <li><a href="case-studies.html" class="hover:text-white transition-colors">Case Studies</a></li>
+                        <li><a href="finance.html" class="hover:text-white transition-colors">Finance</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="how-it-works.html" class="hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="products.html" class="hover:text-white transition-colors">Products</a></li>
+                        <li><a href="case-studies.html" class="hover:text-white transition-colors">Case Studies</a></li>
+                        <li><a href="finance.html" class="hover:text-white transition-colors">Finance</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>📞 0800 123 4567</li>
+                        <li>✉️ info@activeheatpumps.co.uk</li>
+                        <li>🏢 123 Energy Street, London</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Active Heat Pumps. All rights reserved. | MCS Certified Installer | Company No: 12345678</p>
+            </div>
+        </div>
+    </footer>
+
+
+<!-- JS -->
+<script>
+
+function changeImage(img) {
+    document.getElementById("mainImg").src = img.src;
+}
+
+function openTab(index) {
+    const tabs = document.querySelectorAll(".tab-content");
+    const btns = document.querySelectorAll(".tab-btn");
+
+    tabs.forEach(t => t.classList.remove("active"));
+    btns.forEach(b => b.classList.remove("active"));
+
+    tabs[index].classList.add("active");
+    btns[index].classList.add("active");
+}
+
+function toggleFAQ(el) {
+    const p = el.querySelector("p");
+    p.style.display = p.style.display === "block" ? "none" : "block";
+}
+
+</script>
+
+</body>
+</html>

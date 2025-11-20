@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heat Pump Finance & Government Grants | Active Heat Pumps</title>
+    <meta name="description" content="Up to £7,500 government grant available for heat pump installation. Flexible finance options and expert grant application assistance.">
+    <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+  <link rel="shortcut icon" href="favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+  <link rel="manifest" href="favicon/site.webmanifest">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-color: #1B4D4D;
+            --secondary-color: #B87333;
+            --accent-color: #87A96B;
+            --text-dark: #2C3E50;
+            --bg-light: #F8F9FA;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+        
+        .grant-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .grant-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .finance-option {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .finance-option:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .calculator-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(27, 77, 77, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #e5e7eb;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #d1d5db;
+            transform: translateY(-1px);
+        }
+        
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+        
+        .nav-scrolled {
+              background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .grant-amount {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .eligibility-check {
+            background: #f0f9ff;
+            border: 2px solid #0ea5e9;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        
+        .step-indicator {
+            background: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+        
+        .comparison-table {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+        
+        .comparison-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .comparison-table tr:hover {
+            background: #f9fafb;
+        }
+        
+        .savings-highlight {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+
+
+ input[type="range"].green-white-range {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #e6e6e6;
+  outline: none;
+  position: relative;
+}
+
+/* Filled Track (Left Side) */
+input[type="range"].green-white-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(
+    to right,
+    #2ecc71 0%,
+    #2ecc71 var(--val),
+    #e6e6e6 var(--val)
+  );
+}
+
+/* Slider Thumb */
+input[type="range"].green-white-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #2ecc71;
+  border: 3px solid white;
+  margin-top: -7px;
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(0,0,0,0.15);
+}
+
+/* Firefox Support */
+input[type="range"].green-white-range::-moz-range-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #2ecc71;
+  border: 3px solid white;
+  cursor: pointer;
+}
+
+input[type="range"].green-white-range::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: #e6e6e6;
+}
+
+
+   /* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+    .comparison-table {
+        overflow-x: auto;    
+        border-radius: 12px;
+        scrollbar-width: thin;  
+    }
+
+    .comparison-table::-webkit-scrollbar {
+        height: 8px;        
+    }
+
+    .comparison-table::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+    }
+
+    .comparison-table table {
+        width: 800px; 
+    }
+
+  
+    .comparison-table th,
+    .comparison-table td {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+}
+
+
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="main-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold">
+                        <span class="text-teal-700">Active</span><span class="text-orange-600">HeatPump</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-orange-600 transition-colors">Home</a>
+                    <a href="how-it-works.html" class="text-gray-700 hover:text-orange-600 transition-colors">How It Works</a>
+                    <a href="products.html" class="text-gray-700 hover:text-orange-600 transition-colors">Products</a>
+                    <a href="case-studies.html" class="text-gray-700 hover:text-orange-600 transition-colors">Case Studies</a>
+                    <a href="finance.html" class="text-orange-600 font-semibold">Finance</a>
+                    <a href="quote.html" class="bg-teal-700 text-white px-6 py-2 rounded-full font-semibold">Get Quote</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button class="mobile-menu-btn text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-16 right-0 w-64 h-screen bg-white shadow-lg md:hidden">
+            <div class="p-6 space-y-4">
+                <a href="index.html" class="block text-gray-700 hover:text-orange-600 transition-colors">Home</a>
+                <a href="how-it-works.html" class="block text-gray-700 hover:text-orange-600 transition-colors">How It Works</a>
+                <a href="products.html" class="block text-gray-700 hover:text-orange-600 transition-colors">Products</a>
+                <a href="case-studies.html" class="block text-gray-700 hover:text-orange-600 transition-colors">Case Studies</a>
+                <a href="finance.html" class="block text-orange-600 font-semibold">Finance</a>
+                <a href="quote.html" class="bg-teal-700 text-white px-6 py-2 rounded-full font-semibold block text-center mt-6">Get Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-r from-teal-700 to-orange-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="fade-up">
+                <h1 class="text-5xl font-bold text-white mb-6">Finance & Government Grants</h1>
+                <p class="text-xl text-gray-200 max-w-3xl mx-auto">
+                    Up to £7,500 government funding available with flexible finance options. 
+                    We make heat pump installation affordable for every UK homeowner.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Government Grant Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-up">
+                <h2 class="text-4xl font-bold mb-4">Boiler Upgrade Scheme</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    The UK government is offering £7,500 grants to help homeowners switch to clean heating systems
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="fade-up">
+                    <div class="grant-amount">
+                        £7,500
+                        <div class="text-lg font-normal">Government Grant</div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-2">No Repayment Required</h4>
+                                <p class="text-gray-600">This is a grant, not a loan. You never have to pay it back.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-2">Covers Most of the Cost</h4>
+                                <p class="text-gray-600">The grant typically covers 50-60% of total installation cost.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-2">Available Across England & Wales</h4>
+                                <p class="text-gray-600">Open to most properties outside of Scotland (which has a separate scheme).</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-2">We Handle the Application</h4>
+                                <p class="text-gray-600">Our experts manage the entire application process for you.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-up">
+                    <div class="calculator-card">
+                        <h3 class="text-2xl font-bold mb-6 text-center">Grant Calculator</h3>
+                        
+                        <div class="space-y-4 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Total Installation Cost</label>
+                                <input type="range" id="install-cost" class="w-full green-white-range" min="8000" max="20000" value="12000" step="500">
+                                <div class="flex justify-between text-sm text-gray-500 mt-1">
+                                    <span>£8,000</span>
+                                    <span id="cost-display">£12,000</span>
+                                    <span>£20,000</span>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Your Contribution</label>
+                                <div class="text-3xl font-bold text-center text-teal-600" id="your-cost">£4,500</div>
+                                <div class="text-sm text-gray-600 text-center">After £7,500 grant</div>
+                            </div>
+                        </div>
+                        
+                        <div class="savings-highlight">
+                            <div class="text-3xl font-bold mb-2" id="monthly-payment">£75</div>
+                            <div class="text-lg">Estimated Monthly Payment</div>
+                            <div class="text-sm opacity-90 mt-2">0% finance over 5 years</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eligibility Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-up">
+                <h2 class="text-4xl font-bold mb-4">Are You Eligible?</h2>
+                <p class="text-xl text-gray-600">
+                    Check if you qualify for the Boiler Upgrade Scheme
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center fade-up">
+                    <div class="step-indicator">1</div>
+                    <h4 class="font-semibold mb-3">Property Location</h4>
+                    <p class="text-gray-600 text-sm">
+                        Your property must be in England or Wales. Scotland has a separate scheme.
+                    </p>
+                </div>
+                
+                <div class="text-center fade-up">
+                    <div class="step-indicator">2</div>
+                    <h4 class="font-semibold mb-3">Property Type</h4>
+                    <p class="text-gray-600 text-sm">
+                        Must be a domestic property with an Energy Performance Certificate (EPC).
+                    </p>
+                </div>
+                
+                <div class="text-center fade-up">
+                    <div class="step-indicator">3</div>
+                    <h4 class="font-semibold mb-3">Current Heating</h4>
+                    <p class="text-gray-600 text-sm">
+                        Must replace fossil fuel heating (gas, oil, LPG, electric).
+                    </p>
+                </div>
+                
+                <div class="text-center fade-up">
+                    <div class="step-indicator">4</div>
+                    <h4 class="font-semibold mb-3">EPC Rating</h4>
+                    <p class="text-gray-600 text-sm">
+                        Property must have a valid EPC with no outstanding insulation recommendations.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center fade-up">
+                <div class="eligibility-check max-w-2xl mx-auto">
+                    <h3 class="text-xl font-bold mb-4 text-blue-600">Quick Eligibility Check</h3>
+                    <p class="text-gray-700 mb-4">
+                        Not sure if you qualify? Our experts can check your eligibility in minutes during your free survey.
+                    </p>
+                    <a href="quote.html" class="btn-primary text-white px-8 py-3 rounded-full font-semibold">
+                        Check My Eligibility
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Finance Options -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-up">
+                <h2 class="text-4xl font-bold mb-4">Flexible Finance Options</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Spread the cost of your heat pump installation with our range of finance solutions
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- 0% Finance -->
+                <div class="finance-option fade-up">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">0% Interest Free</h3>
+                        <div class="text-3xl font-bold text-green-600 mb-2">0% APR</div>
+                        <p class="text-gray-600">No interest, no hidden fees</p>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Up to 5 years to pay
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            No deposit required
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Quick approval
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            No early repayment fees
+                        </li>
+                    </ul>
+                    
+                    <div class="text-center">
+                        <div class="text-sm text-gray-600 mb-4">
+                            Example: £4,500 over 5 years = £75/month
+                        </div>
+                        <button class="btn-primary text-white px-6 py-3 rounded-lg font-semibold w-full">
+                            Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Low Rate Finance -->
+                <div class="finance-option fade-up">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Low Rate Finance</h3>
+                        <div class="text-3xl font-bold text-blue-600 mb-2">4.9% APR</div>
+                        <p class="text-gray-600">Competitive rates, longer terms</p>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-blue-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Up to 10 years to pay
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-blue-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Low monthly payments
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-blue-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Flexible terms available
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-blue-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Option to settle early
+                        </li>
+                    </ul>
+                    
+                    <div class="text-center">
+                        <div class="text-sm text-gray-600 mb-4">
+                            Example: £4,500 over 10 years = £47/month
+                        </div>
+                        <button class="btn-secondary px-6 py-3 rounded-lg font-semibold w-full">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Buy Now Pay Later -->
+                <div class="finance-option fade-up">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Buy Now Pay Later</h3>
+                        <div class="text-3xl font-bold text-purple-600 mb-2">12 Months</div>
+                        <p class="text-gray-600">Pay nothing for a year</p>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-purple-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Nothing to pay for 12 months
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-purple-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Interest-free period
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-purple-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Flexible repayment options
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-purple-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            No deposit required
+                        </li>
+                    </ul>
+                    
+                    <div class="text-center">
+                        <div class="text-sm text-gray-600 mb-4">
+                            Pay £0 for 12 months, then from £75/month
+                        </div>
+                        <button class="btn-secondary px-6 py-3 rounded-lg font-semibold w-full">
+                            Find Out More
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-up">
+                <h2 class="text-4xl font-bold mb-4">Finance Comparison</h2>
+                <p class="text-xl text-gray-600">
+                    Compare different finance options for a typical £4,500 installation
+                </p>
+            </div>
+            
+            <div class="comparison-table fade-up">
+                <table class="w-full">
+                    <thead>
+                        <tr>
+                            <th class="text-left">Finance Option</th>
+                            <th>APR Rate</th>
+                            <th>Term</th>
+                            <th>Monthly Payment</th>
+                            <th>Total Interest</th>
+                            <th>Best For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-semibold">0% Interest Free</td>
+                            <td class="text-center">0%</td>
+                            <td class="text-center">5 years</td>
+                            <td class="text-center font-bold text-green-600">£75</td>
+                            <td class="text-center">£0</td>
+                            <td>Quick pay-off</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold">Low Rate Finance</td>
+                            <td class="text-center">4.9%</td>
+                            <td class="text-center">10 years</td>
+                            <td class="text-center font-bold text-blue-600">£47</td>
+                            <td class="text-center">£1,140</td>
+                            <td>Lowest monthly cost</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold">Buy Now Pay Later</td>
+                            <td class="text-center">0%*</td>
+                            <td class="text-center">6 years</td>
+                            <td class="text-center font-bold text-purple-600">£63</td>
+                            <td class="text-center">£0*</td>
+                            <td>Payment holiday</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold">Cash Payment</td>
+                            <td class="text-center">-</td>
+                            <td class="text-center">-</td>
+                            <td class="text-center font-bold">£0</td>
+                            <td class="text-center">£0</td>
+                            <td>No interest</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="p-4 bg-gray-50 text-sm text-gray-600">
+                    *0% for first 12 months, then competitive rates apply. Representative example: £4,500 over 60 months.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Process -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-up">
+                <h2 class="text-4xl font-bold mb-4">How to Apply</h2>
+                <p class="text-xl text-gray-600">
+                    Simple steps to secure your funding and finance
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center fade-up">
+                    <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-teal-600">1</span>
+                    </div>
+                    <h4 class="font-semibold mb-3">Get Your Quote</h4>
+                    <p class="text-gray-600 text-sm">
+                        Complete our quick form to receive your personalized quote with grant included.
+                    </p>
+                </div>
+                
+                <div class="text-center fade-up">
+                    <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-teal-600">2</span>
+                    </div>
+                    <h4 class="font-semibold mb-3">Grant Application</h4>
+                    <p class="text-gray-600 text-sm">
+                        We handle your Boiler Upgrade Scheme application - no paperwork for you.
+                    </p>
+                </div>
+                
+                <div class="text-center fade-up">
+                    <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-teal-600">3</span>
+                    </div>
+                    <h4 class="font-semibold mb-3">Finance Approval</h4>
+                    <p class="text-gray-600 text-sm">
+                        Choose your preferred finance option and get quick approval.
+                    </p>
+                </div>
+                
+                <div class="text-center fade-up">
+                    <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-teal-600">4</span>
+                    </div>
+                    <h4 class="font-semibold mb-3">Installation</h4>
+                    <p class="text-gray-600 text-sm">
+                        Professional installation completed with warranty and support.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-teal-700 to-orange-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="fade-up">
+                <h2 class="text-4xl font-bold text-white mb-6">
+                    Ready to Save with Government Funding?
+                </h2>
+                <p class="text-xl text-gray-200 mb-8 max-w-3xl mx-auto">
+                    Don't miss out on up to £7,500 in government grants. Get your free quote today 
+                    and see how affordable heat pump installation can be.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="quote.html" class="bg-white text-teal-700 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-colors">
+                        Get Free Quote & Grant
+                    </a>
+                    <a href="tel:08001234567" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-teal-700 transition-colors">
+                        Call: 0800 123 4567
+                    </a>
+                </div>
+                
+                <div class="mt-8 text-gray-200">
+                    <p class="text-sm">
+                        ✓ Free grant eligibility check ✓ No-obligation quote ✓ Expert application assistance
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold mb-4">
+                        <span class="text-white">Active</span><span class="text-orange-300">HeatPump</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Professional heat pump installation across the UK. 
+                        MCS certified with £7,500 government grant assistance.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="how-it-works.html" class="hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="products.html" class="hover:text-white transition-colors">Products</a></li>
+                        <li><a href="case-studies.html" class="hover:text-white transition-colors">Case Studies</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                  <ul class="space-y-2 text-gray-400">
+                        <li><a href="how-it-works.html" class="hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="products.html" class="hover:text-white transition-colors">Products</a></li>
+                        <li><a href="case-studies.html" class="hover:text-white transition-colors">Case Studies</a></li>
+                        <li><a href="finance.html" class="hover:text-white transition-colors">Finance</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>📞 0800 123 4567</li>
+                        <li>✉️ info@activeheatpumps.co.uk</li>
+                        <li>🏢 123 Energy Street, London</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Active Heat Pumps. All rights reserved. | MCS Certified Installer | Company No: 12345678</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+    
+    <script>
+        // Grant calculator functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const installCostSlider = document.getElementById('install-cost');
+            const costDisplay = document.getElementById('cost-display');
+            const yourCost = document.getElementById('your-cost');
+            const monthlyPayment = document.getElementById('monthly-payment');
+            
+            function updateCalculator() {
+                const totalCost = parseInt(installCostSlider.value);
+                const grantAmount = 7500;
+                const yourContribution = Math.max(0, totalCost - grantAmount);
+                const monthlyAmount = yourContribution / 60; // 5 years = 60 months
+                
+                costDisplay.textContent = '£' + totalCost.toLocaleString();
+                yourCost.textContent = '£' + yourContribution.toLocaleString();
+                monthlyPayment.textContent = '£' + Math.round(monthlyAmount);
+            }
+            
+            installCostSlider.addEventListener('input', updateCalculator);
+            updateCalculator();
+        });
+
+
+
+        const range = document.querySelector('.green-white-range');
+
+function updateFill() {
+  const min = range.min;
+  const max = range.max;
+  const val = range.value;
+
+  const percent = ((val - min) / (max - min)) * 100 + "%";
+  range.style.setProperty("--val", percent);
+}
+
+range.addEventListener("input", updateFill);
+updateFill();
+    </script>
+</body>
+</html>
